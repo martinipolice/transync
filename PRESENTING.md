@@ -6,7 +6,7 @@ This rebuild replaces the original TranSync website, which is offline. This guid
 
 You need a GitHub account and a Render account (render.com, sign in with GitHub). No card is needed for the free plan.
 
-1. Create a **private** repository on GitHub, for example `transync`. Keep it private: the README lists the demo passwords.
+1. Create a **private** repository on GitHub, for example `transync`. Keep it private: this guide lists the demo passwords.
 2. Push this folder (`commutesense-web`) to that repository. In PowerShell, from this folder:
 
    ```powershell
