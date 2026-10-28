@@ -1,0 +1,132 @@
+:root {
+    --md-sys-color-primary: #405f91;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #d6e3ff;
+    --md-sys-color-on-primary-container: #001b3e;
+    --md-sys-color-secondary: #565f71;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #dae2f9;
+    --md-sys-color-on-secondary-container: #131c2b;
+    --md-sys-color-tertiary: #705575;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #fad8fd;
+    --md-sys-color-on-tertiary-container: #28132f;
+    --md-sys-color-error: #ba1a1a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #ffdad6;
+    --md-sys-color-on-error-container: #410002;
+    --md-sys-color-success: #286c2f;
+    --md-sys-color-success-container: #adf6a9;
+    --md-sys-color-on-success-container: #002107;
+    --md-sys-color-warning-container: #ffdea8;
+    --md-sys-color-on-warning-container: #2a1800;
+    --md-sys-color-surface: #f9f9ff;
+    --md-sys-color-surface-dim: #d9d9e0;
+    --md-sys-color-surface-bright: #f9f9ff;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f3f3fa;
+    --md-sys-color-surface-container: #ededf4;
+    --md-sys-color-surface-container-high: #e7e8ee;
+    --md-sys-color-surface-container-highest: #e1e2e9;
+    --md-sys-color-on-surface: #1a1b20;
+    --md-sys-color-on-surface-variant: #44474f;
+    --md-sys-color-outline: #74777f;
+    --md-sys-color-outline-variant: #c4c6d0;
+    --md-sys-color-inverse-surface: #2f3036;
+    --md-sys-color-inverse-on-surface: #f1f0f7;
+    --md-sys-color-inverse-primary: #a9c7ff;
+    --snackbar-background: #2f3036;
+    --snackbar-foreground: #f1f0f7;
+    --snackbar-action: #a9c7ff;
+    --snackbar-outline: transparent;
+    --map-background: #f7f9fc;
+    --map-route: #0046b8;
+    --map-route-edge: #ffffff;
+    --map-stop: #003b98;
+    --map-stop-selected: #ba1a1a;
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-full: 999px;
+    --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, .14), 0 1px 3px 1px rgba(0, 0, 0, .07);
+    --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, .14), 0 2px 6px 2px rgba(0, 0, 0, .07);
+    --md-sys-motion-short: 140ms;
+    --md-sys-motion-standard: 220ms;
+    --md-sys-motion-emphasized: 300ms;
+}
+
+:root[data-theme="dark"] {
+    --md-sys-color-primary: #a9c7ff;
+    --md-sys-color-on-primary: #07305f;
+    --md-sys-color-primary-container: #274777;
+    --md-sys-color-on-primary-container: #d6e3ff;
+    --md-sys-color-secondary: #bec6dc;
+    --md-sys-color-on-secondary: #283141;
+    --md-sys-color-secondary-container: #3e4758;
+    --md-sys-color-on-secondary-container: #dae2f9;
+    --md-sys-color-tertiary: #ddbce1;
+    --md-sys-color-on-tertiary: #3f2845;
+    --md-sys-color-tertiary-container: #573e5d;
+    --md-sys-color-on-tertiary-container: #fad8fd;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffdad6;
+    --md-sys-color-success: #91d78f;
+    --md-sys-color-success-container: #0e5420;
+    --md-sys-color-on-success-container: #adf6a9;
+    --md-sys-color-warning-container: #5d4200;
+    --md-sys-color-on-warning-container: #ffdea8;
+    --md-sys-color-surface: #111318;
+    --md-sys-color-surface-dim: #111318;
+    --md-sys-color-surface-bright: #37393e;
+    --md-sys-color-surface-container-lowest: #0c0e13;
+    --md-sys-color-surface-container-low: #1a1b20;
+    --md-sys-color-surface-container: #1e2025;
+    --md-sys-color-surface-container-high: #282a2f;
+    --md-sys-color-surface-container-highest: #33353a;
+    --md-sys-color-on-surface: #e2e2e9;
+    --md-sys-color-on-surface-variant: #c4c6d0;
+    --md-sys-color-outline: #8e9099;
+    --md-sys-color-outline-variant: #44474f;
+    --md-sys-color-inverse-surface: #e2e2e9;
+    --md-sys-color-inverse-on-surface: #2f3036;
+    --md-sys-color-inverse-primary: #405f91;
+    --snackbar-background: #0b0d12;
+    --snackbar-foreground: #f2f3fa;
+    --snackbar-action: #a9c7ff;
+    --snackbar-outline: #424750;
+    --map-background: #10151c;
+    --map-route: #8db7ff;
+    --map-route-edge: #000000;
+    --map-stop: #b8d1ff;
+    --map-stop-selected: #ffb4ab;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; margin: 0; }
+body {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font: 400 1rem/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font: inherit; }
+a { color: var(--md-sys-color-primary); }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.025em; margin-bottom: .65rem; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: .5rem; }
+h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: .35rem; }
+strong, output, .metric { font-variant-numeric: tabular-nums; }
+::selection { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 3px; }
+.material-symbols-rounded { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; line-height: 1; }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.supporting { color: var(--md-sys-color-on-surface-variant); }
+.eyebrow { color: var(--md-sys-color-primary); font-size: .78rem; font-weight: 700; letter-spacing: .07em; margin-bottom: .3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

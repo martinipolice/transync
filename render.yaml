@@ -1,0 +1,16 @@
+# Render blueprint: one free web service, demo buses built in.
+# On the free plan the disk is temporary, so every restart or redeploy starts again from the
+# demo data. That suits a presentation: it always comes up in a known, clean state.
+services:
+  - type: web
+    name: transync
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: DEMO_SIMULATOR
+        value: "1"

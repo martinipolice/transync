@@ -1,0 +1,17 @@
+{
+  "name": "commutesense-web",
+  "version": "1.0.0",
+  "description": "TranSync public transport tracker and passenger hailing, ported from ASP.NET Web Forms to Node.js.",
+  "type": "module",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset-db": "node -e \"require('node:fs').rmSync('data',{recursive:true,force:true})\"",
+    "simulate": "node scripts/simulate.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
