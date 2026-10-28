@@ -1,6 +1,6 @@
 # TranSync (Node.js)
 
-This is the TranSync public-transport tracker and passenger-hailing app, ported from the ASP.NET Web Forms / VB.NET project in `../CommuteSense` to plain Node.js. It keeps the same features, pages, API actions, JSON responses and demo data:
+This is a rebuild of TranSync, a public-transport tracker and passenger-hailing app. The original was an ASP.NET Web Forms / VB.NET project on MySQL, and its website went offline. This version runs on Node.js so it can be hosted again. It keeps the same features, pages, API actions, JSON responses and demo data:
 
 - a public live map of routes, stops and vehicles
 - passenger sign-up, hailing, and private pickup tracking
@@ -8,6 +8,24 @@ This is the TranSync public-transport tracker and passenger-hailing app, ported 
 - an admin panel for routes (from Google My Maps WKT CSV), stops, accounts and vehicles
 
 It has no npm dependencies. The database is SQLite through Node's built-in `node:sqlite`, so there is nothing to install apart from Node.
+
+## What changed from the original
+
+In plain terms, for anyone presenting the project:
+
+- The system was rebuilt so it could go back online after the original website went down.
+- It runs on a free online host instead of the original setup, so nothing needs to be installed; just open the link.
+- Page links look slightly different, but the old links still work.
+- Same features, screens, design and rules as the original, with the same demo accounts and passwords.
+- **Added:** passengers can cancel a ride request.
+- **Added:** ride requests the driver doesn't answer expire after 3 minutes.
+- **Added:** admins can turn routes and accounts off and back on.
+- **Added:** 5 wrong passwords lock the account for 15 minutes.
+- **Added:** the demo buses move by themselves during a presentation. They're simulated, not real. When a real driver signs in, they take over that bus.
+- Two passengers still can't book the same seat.
+- The setup and technical parts of the original project paper describe the original version, not this rebuild.
+
+The technical details are in [Added in the rebuild](#added-in-the-rebuild) and [Technical differences](#technical-differences) below.
 
 ## Run it
 
@@ -44,7 +62,7 @@ It signs in as both demo drivers and drives their vehicles along their routes at
 | Driver (Amadeo-Lawton 01) | `/driver-login` | `amadeo.driver@commutesense.local` | `AmadeoDriver!2026` |
 | Administrator | `/admin-login` | `admin@commutesense.local` | `AdminDemo!2026` |
 
-These are for local development only. Change or remove them before putting the app online.
+They're fine for a private demo. Keep this repository private while they're listed here, and change or remove them for any real use.
 
 ## Pages
 
@@ -73,20 +91,25 @@ Browsers only allow location access on HTTPS or `localhost`. A phone opening `ht
 
 For data that has to persist, any host that runs Node 22.13+ and keeps a writable disk works, for example a VPS, Render or Railway with a persistent volume, or Fly.io with a volume. Set `DATABASE_PATH` to a file on that volume. Sessions are kept in memory, as ASP.NET InProc sessions were, so run a single instance. Restarting the app signs everyone out.
 
-## Added since the ASP.NET version
+## Added in the rebuild
 
 - **Cancel a hail.** On My hail requests, a passenger can cancel a pending request or an accepted pickup. Cancelling an accepted pickup frees the reserved seat or standing space.
 - **Unanswered hails expire.** A hail the driver doesn't answer within `PendingHailMinutes` expires with a reason shown to the passenger. Before this, an ignored hail stayed pending forever and that passenger could never hail again.
 - **Deactivate and reactivate** routes and accounts from the admin tables. A deactivated route disappears from the public map and its vehicles stop transmitting. A deactivated account can't sign in, and its open sessions end on their next request. A deactivated driver's vehicle stops transmitting. Either way, open hails are closed.
-- **Sign-in lockout** after repeated failed attempts on one email address.
-- **Demo simulator** (`scripts/simulate.js`).
+- **Sign-in lockout** after `LoginMaxFailures` failed attempts on one email address, for `LoginLockMinutes`.
+- **Demo simulator** built into the server (`DEMO_SIMULATOR=1`), or run on its own with `scripts/simulate.js`. A person signing in as a demo driver takes that vehicle over.
+- **Free hosting config** (`render.yaml`) and a presenter guide ([PRESENTING.md](PRESENTING.md)).
+- **Small fixes:** buses on an inactive route are hidden from the public map; the sign-in cookie is marked `Secure` over HTTPS; the server no longer clears sign-in cookies it doesn't recognise, which logged people out when two copies ran on one machine.
 
-## Differences from the ASP.NET version
+## Technical differences
 
-- **MySQL → SQLite.** Same tables and columns (`db/schema.sql`), and the demo data is copied unchanged from `database/commutesense_schema.sql` (`db/seed.sql`). Timestamps are stored as UTC ISO strings. The "one active hail per passenger" rule uses a partial unique index in place of MySQL's generated column.
+- **ASP.NET Web Forms / VB.NET on IIS → Node.js.** No Visual Studio, IIS or NuGet packages; settings moved from `Web.config` to environment variables with the same names.
+- **MySQL → SQLite.** Same tables and columns (`db/schema.sql`), and the demo data is copied unchanged from the original `database/commutesense_schema.sql` (`db/seed.sql`). The original's six migration scripts aren't needed: the new database starts with the final data. Timestamps are stored as UTC ISO strings. The "one active hail per passenger" rule uses a partial unique index in place of MySQL's generated column.
 - **No row locks needed.** The server is single-threaded and `node:sqlite` is synchronous, so each request's transaction finishes before the next one starts. That gives the same guarantees `SELECT ... FOR UPDATE` gave in MySQL.
 - **Password hashes are unchanged** (PBKDF2-HMAC-SHA256, 120,000 iterations), so existing accounts keep their passwords.
 - **Clean URLs**, with the old `.aspx` addresses redirecting.
+- **Plain HTML sign-in forms** in place of ASP.NET server controls and validators, with the same messages.
+- **Not carried over:** the Visual Studio project files, compiled binaries, the MySQL migrations and the original's `tests/verify.ps1`. The original project documentation (Word/PDF) still describes the ASP.NET build; its feature descriptions and user manuals still apply.
 
 ## Layout
 

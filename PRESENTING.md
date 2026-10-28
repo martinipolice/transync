@@ -80,7 +80,7 @@ Then open http://localhost:3000/. Everything works the same. The background map 
 
 The presenter should know this rebuild is not byte-for-byte the original:
 
-- **Technology.** The original was ASP.NET Web Forms (VB.NET) on MySQL, hosted on IIS. The rebuild is Node.js with SQLite. The tables, the demo data, the pages, the API and how it behaves are the same; the original documentation (`../CommuteSense/docs/PROJECT_DOCUMENTATION.md`) describes the internals of the original code, not this one.
+- **Technology.** The original was ASP.NET Web Forms (VB.NET) on MySQL, hosted on IIS. The rebuild is Node.js with SQLite. The tables, the demo data, the pages, the API and how it behaves are the same; the original project documentation (Word/PDF) describes the internals of the original code, not this one.
 - **Addresses.** Pages have clean URLs (`/driver` rather than `DriverDashboard.aspx`). The old `.aspx` addresses redirect.
 - **Added in the rebuild, not in the original:**
   - passengers can cancel a hail
